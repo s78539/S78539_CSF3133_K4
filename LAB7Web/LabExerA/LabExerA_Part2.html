@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EcoKampus Volunteer Day</title>
+<!-- Part 2 (step 8): CSS moved to an external file -->
+<link rel="stylesheet" href="lab7_ExerA.css">
+</head>
+<body>
+<!--
+Error 1 (Line 8): .banner has position: static, so the absolute banner text is not placed on the image. Fixed: position: relative
+Error 2 (Line 12): background-color: rgb(0, 0, 0) is solid, not transparent. Fixed: rgba(0, 0, 0, 0.5)
+Error 3 (Line 39): getElementsByClassName("slides") does not match class "slide". Fixed: "slide"
+Error 4 (Line 45): slides[slideIndex] is out of range because slideIndex starts at 1. Fixed: slides[slideIndex - 1]
+Error 5 (Line 46): setTimeout(showSlides(), 3000) calls the function at once. Fixed: setTimeout(showSlides, 3000)
+Error 6 (Line 51): getElementById("Join") should be "join" (id is case-sensitive)
+Error 7 (Line 52): progress <= 100 allows 110%. Fixed: progress < 100
+Error 8 (Line 54): style.width = progress has no unit. Fixed: progress + "%"
+Error 9 (Line 58): querySelector("collapsible") is missing the dot. Fixed: ".collapsible"
+Error 10 (Line 61): = assigns instead of comparing. Fixed: ===
+-->
+
+<!-- Part 2 (step 5): fixed side navigation -->
+<nav class="sidenav">
+  <a href="#home">Home</a>
+  <a href="#slideshow">Photos</a>
+  <a href="#progress">Progress</a>
+  <a href="#faq">FAQ</a>
+</nav>
+
+<div class="main">
+  <!-- Banner with transparent text on the image -->
+  <div class="banner" id="home">
+    <img src="banner.jpg" alt="Students cleaning the beach">
+    <h1 class="banner-text">EcoKampus Volunteer Day</h1>
+  </div>
+
+  <!-- Slideshow (shown automatically by JavaScript) -->
+  <div id="slideshow">
+    <div class="slide"><img src="beachcleanup.jpg" alt="Beach clean-up"></div>
+    <div class="slide"><img src="treePlanting.jpg" alt="Tree planting"></div>
+    <div class="slide"><img src="recyclingBooth.jpg" alt="Recycling booth"></div>
+  </div>
+
+  <!-- Progress bar section -->
+  <div id="progress">
+    <h2>Volunteer Registration Progress</h2>
+    <div class="progress-container">
+      <div class="progress-bar" id="bar"></div>
+    </div>
+    <p><span id="percent">0%</span> <strong id="message"></strong></p>
+    <button id="join">Join as Volunteer</button>
+    <button id="reset">Reset</button>
+  </div>
+
+  <!-- FAQ section: three independent collapsibles -->
+  <div id="faq">
+    <h2>Frequently Asked Questions</h2>
+    <button class="collapsible">Who can join?</button>
+    <div class="content"><p>All UMT students are welcome.</p></div>
+    <button class="collapsible">What should I bring?</button>
+    <div class="content"><p>Bring a water bottle, gloves and a hat.</p></div>
+    <button class="collapsible">Is food provided?</button>
+    <div class="content"><p>Yes, lunch and drinks are provided for all volunteers.</p></div>
+  </div>
+</div>
+
+<!-- Part 2 (step 8): JavaScript moved to an external file -->
+<script src="lab7_ExerA.js"></script>
+</body>
+</html>

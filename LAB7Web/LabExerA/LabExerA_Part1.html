@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>EcoKampus Volunteer Day</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; }
+        .banner { position: relative; }
+        .banner img { width: 100%; height: 300px; object-fit: cover; }
+        .banner-text { position: absolute; top: 50%; left: 50%;
+            transform: translate(-50%, -50%); color: white; padding: 10px 20px;
+            background-color: rgba(0, 0, 0, 0.5); }
+        .slide { display: none; }
+        .slide img { width: 100%; height: 250px; object-fit: cover; }
+        .progress-container { background: #e0e0e0; height: 20px; }
+        .progress-bar { background: #4caf50; height: 100%; width: 0; }
+        .content { display: none; padding: 10px; background: #f1f1f1; }
+    </style>
+</head>
+<body>
+    <!--
+    Errors found in the given code (line numbers refer to the given code):
+    Error 1 (Line 8): .banner has position static, so the absolute banner text is not placed on the image. Changed to position relative.
+    Error 2 (Line 12): background-color rgb(0, 0, 0) is solid black, not transparent. Changed to rgba(0, 0, 0, 0.5).
+    Error 3 (Line 39): getElementsByClassName("slides") uses the wrong class name. The class is "slide".
+    Error 4 (Line 44): slideIndex is reset to 1 (1-based) but array positions start at 0, so the counter and the array do not match.
+    Error 5 (Line 45): slides[slideIndex] is out of range on the last slide (undefined). Changed to slides[slideIndex - 1].
+    Error 6 (Line 46): setTimeout(showSlides(), 3000) calls the function immediately and loops forever. Changed to setTimeout(showSlides, 3000).
+    Error 7 (Line 51): getElementById("Join") has the wrong case. The id is "join".
+    Error 8 (Line 52): progress <= 100 allows the bar to go past 100 percent. Changed to progress < 100.
+    Error 9 (Line 54): style.width = progress has no unit. Changed to progress + "%".
+    Error 10 (Line 58): querySelector("collapsible") is missing the dot for a class selector. Changed to ".collapsible".
+    Error 11 (Line 61): the single equals sign assigns a value instead of comparing. Changed to the strict comparison ===.
+    -->
+    <div class="banner">
+        <img src="studentcleaningbeach.jpg" alt="Students cleaning the beach">
+        <h1 class="banner-text">EcoKampus Volunteer Day</h1>
+    </div>
+    <div class="slide"><img src="beachcleanup.jpg" alt="Beach clean-up"></div>
+    <div class="slide"><img src="treeplanting.jpg" alt="Tree planting"></div>
+    <div class="slide"><img src="recyclingbooth.jpg" alt="Recycling booth"></div>
+    <h2>Volunteer Registration Progress</h2>
+    <div class="progress-container">
+        <div class="progress-bar" id="bar"></div>
+    </div>
+    <button id="join">Join as Volunteer</button>
+    <h2>Frequently Asked Questions</h2>
+    <button class="collapsible">Who can join?</button>
+    <div class="content"><p>All UMT students are welcome.</p></div>
+    <script>
+        let slideIndex = 0;
+        function showSlides() {
+            let slides = document.getElementsByClassName("slide");
+            for (let i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";
+            }
+            slideIndex++;
+            if (slideIndex > slides.length) { slideIndex = 1; }
+            slides[slideIndex - 1].style.display = "block";
+            setTimeout(showSlides, 3000);
+        }
+        showSlides();
+
+        let progress = 0;
+        document.getElementById("join").addEventListener("click", function () {
+            if (progress < 100) {
+                progress += 10;
+                document.getElementById("bar").style.width = progress + "%";
+            }
+        });
+
+        const btn = document.querySelector(".collapsible");
+        const panel = document.querySelector(".content");
+        btn.addEventListener("click", function () {
+            if (panel.style.display === "block") {
+                panel.style.display = "none";
+            } else {
+                panel.style.display = "block";
+            }
+        });
+    </script>
+</body>
+</html>
